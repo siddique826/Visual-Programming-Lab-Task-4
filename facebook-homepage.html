@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --fb-blue: #1877F2;
+      --fb-blue-dark: #0f5cc4;
+      --fb-blue-light: #e7f0fd;
+      --bg: #f0f2f5;
+      --card: #fff;
+      --text: #1c1e21;
+      --text-muted: #65676b;
+      --border: #ced0d4;
+      --hover: #f2f2f2;
+      --nav-h: 56px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    /* TOP NAV */
+    .topnav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: var(--card);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .nav-brand {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--fb-blue);
+      letter-spacing: -1px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border-radius: 30px;
+      padding: 8px 14px;
+      gap: 8px;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-search i {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      width: 170px;
+    }
+
+    .nav-tabs-center {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 108px;
+      height: 48px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      position: relative;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+
+    .nav-tab:hover {
+      background: var(--hover);
+      color: var(--fb-blue);
+    }
+
+    .nav-tab.active {
+      color: var(--fb-blue);
+      border-bottom: 3px solid var(--fb-blue);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 1rem;
+      transition: background 0.2s;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .nav-action-btn:hover {
+      background: #d8dadf;
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      background: #e41e3f;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      font-size: 0.6rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e096f5, #5e81f4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* LAYOUT */
+    .page-body {
+      margin-top: var(--nav-h);
+      display: grid;
+      grid-template-columns: 280px 1fr 280px;
+      gap: 0;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* LEFT SIDEBAR*/
+    .left-sidebar {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+      padding: 12px 8px;
+      scrollbar-width: none;
+    }
+
+    .left-sidebar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .sidebar-item:hover {
+      background: var(--hover);
+    }
+
+    .sidebar-item .si-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-item .si-icon.blue {
+      background: var(--fb-blue-light);
+      color: var(--fb-blue);
+    }
+
+    .sidebar-item .si-icon.orange {
+      background: #fde9d3;
+      color: #e07e34;
+    }
+
+    .sidebar-item .si-icon.green {
+      background: #d3f5dc;
+      color: #30a14e;
+    }
+
+    .sidebar-item .si-icon.purple {
+      background: #ede7f6;
+      color: #7c4dff;
+    }
+
+    .sidebar-item .si-icon.red {
+      background: #fde8e8;
+      color: #e63939;
+    }
+
+    .sidebar-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 8px 0;
+    }
+
+    .sidebar-section-title {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+    }
+
+    .friend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .friend-item:hover {
+      background: var(--hover);
+    }
+
+    .friend-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      background: #31a24c;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .friend-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* FEED */
+    .feed {
+      max-width: 590px;
+      margin: 0 auto;
+      padding: 16px 0;
+    }
+
+    /* Stories */
+    .stories-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      margin-bottom: 16px;
+    }
+
+    .stories-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story-card {
+      width: 96px;
+      height: 160px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .story-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .story-card .story-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story-card .story-bg-placeholder {
+      width: 100%;
+      height: 100%;
+    }
+
+    .story-card .story-label {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .story-card .story-avatar {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid var(--fb-blue);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .story-add {
+      background: var(--card);
+      border: 2px dashed var(--border);
+    }
+
+    .story-add .story-add-icon {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      background: var(--fb-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .story-add .story-label {
+      color: var(--text-muted);
+      text-shadow: none;
+    }
+
+    /* Post box */
+    .post-box {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .post-box-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .post-input {
+      flex: 1;
+      background: var(--bg);
+      border: none;
+      border-radius: 30px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      cursor: text;
+      outline: none;
+    }
+
+    .post-box-actions {
+      display: flex;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      gap: 4px;
+    }
+
+    .post-action-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    .post-action-btn:hover {
+      background: var(--hover);
+    }
+
+    .post-action-btn i {
+      font-size: 1.1rem;
+    }
+
+    .post-action-btn.video i {
+      color: #f0524f;
+    }
+
+    .post-action-btn.photo i {
+      color: #45bd62;
+    }
+
+    .post-action-btn.feeling i {
+      color: #f7b928;
+    }
+
+    /* Feed Post */
+    .feed-post {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+      overflow: hidden;
+      animation: fadeIn 0.4s ease both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .feed-post:nth-child(2) {
+      animation-delay: 0.05s;
+    }
+
+    .feed-post:nth-child(3) {
+      animation-delay: 0.1s;
+    }
+
+    .feed-post:nth-child(4) {
+      animation-delay: 0.15s;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px 8px;
+      gap: 10px;
+    }
+
+    .post-author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .post-author-info {
+      flex: 1;
+    }
+
+    .post-author-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .post-author-name:hover {
+      text-decoration: underline;
+    }
+
+    .post-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .post-more {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+
+    .post-more:hover {
+      background: var(--hover);
+    }
+
+    .post-content {
+      padding: 4px 16px 12px;
+      line-height: 1.5;
+    }
+
+    .post-image {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+    }
+
+    .post-image-placeholder {
+      width: 100%;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .post-stats {
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reactions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .reaction-icon {
+      font-size: 1rem;
+    }
+
+    .post-actions {
+      display: flex;
+      padding: 4px 8px;
+      gap: 4px;
+    }
+
+    .post-act-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .post-act-btn:hover {
+      background: var(--hover);
+    }
+
+    .post-act-btn.liked {
+      color: var(--fb-blue);
+    }
+
+    /* RIGHT SIDEBAR */
+    .right-sidebar {
+      position: sticky;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+      padding: 16px 12px;
+      scrollbar-width: none;
+    }
+
+    .right-sidebar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rs-title {
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-item:hover {
+      background: var(--hover);
+    }
+
+    .contact-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+    }
+
+    .sponsored-card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .sponsored-img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .sponsored-img-placeholder {
+      width: 100%;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .sponsored-info {
+      padding: 10px 12px;
+    }
+
+    .sponsored-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .sponsored-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1100px) {
+      .page-body {
+        grid-template-columns: 240px 1fr;
+      }
+
+      .right-sidebar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-body {
+        grid-template-columns: 1fr;
+      }
+
+      .left-sidebar {
+        display: none;
+      }
+
+      .nav-search input {
+        width: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP NAV  -->
+  <nav class="topnav">
+    <a href="#" class="nav-brand">facebook</a>
+
+    <div class="nav-search">
+      <i class="fa fa-search"></i>
+      <input type="text" placeholder="Search Facebook">
+    </div>
+
+    <div class="nav-tabs-center">
+      <a href="#" class="nav-tab active" title="Home"><i class="fa-solid fa-house"></i></a>
+      <a href="#" class="nav-tab" title="Friends"><i class="fa-solid fa-user-group"></i></a>
+      <a href="#" class="nav-tab" title="Marketplace"><i class="fa-solid fa-store"></i></a>
+      <a href="#" class="nav-tab" title="Watch"><i class="fa-solid fa-play-circle"></i></a>
+      <a href="#" class="nav-tab" title="Groups"><i class="fa-solid fa-people-roof"></i></a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-action-btn" title="Menu"><i class="fa-solid fa-th"></i></button>
+      <button class="nav-action-btn" title="Messenger">
+        <i class="fa-brands fa-facebook-messenger"></i>
+        <span class="badge-dot">3</span>
+      </button>
+      <button class="nav-action-btn" title="Notifications">
+        <i class="fa-solid fa-bell"></i>
+        <span class="badge-dot">5</span>
+      </button>
+      <div class="avatar" title="Profile">JD</div>
+    </div>
+  </nav>
+
+  <!--PAGE BODY -->
+  <div class="page-body">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+      <a href="#" class="sidebar-item">
+        <div class="avatar" style="width:36px;height:36px;font-size:0.8rem;">SA</div>
+        <span>Siddique Akbar</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <div class="si-icon blue"><i class="fa-solid fa-user-group"></i></div>
+        <span>Friends</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <div class="si-icon orange"><i class="fa-solid fa-store"></i></div>
+        <span>Marketplace</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <div class="si-icon purple"><i class="fa-solid fa-people-roof"></i></div>
+        <span>Groups</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <div class="si-icon red"><i class="fa-solid fa-play-circle"></i></div>
+        <span>Watch</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <div class="si-icon green"><i class="fa-solid fa-calendar-days"></i></div>
+        <span>Events</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <div class="si-icon blue"><i class="fa-solid fa-bookmark"></i></div>
+        <span>Saved</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <div class="si-icon orange"><i class="fa-solid fa-message"></i></div>
+        <span>Memories</span>
+      </a>
+
+      <hr class="sidebar-divider">
+      <div class="sidebar-section-title">Your Shortcuts</div>
+
+      <a href="#" class="sidebar-item">
+        <div class="si-icon" style="background:#e3f2fd;color:#1877F2;font-weight:800;font-size:0.75rem;">FE</div>
+        <span>Frontend Engineers</span>
+      </a>
+      <a href="#" class="sidebar-item">
+        <div class="si-icon" style="background:#fce4ec;color:#c62828;font-weight:800;font-size:0.75rem;">PC</div>
+        <span>Photography Club</span>
+      </a>
+
+      <hr class="sidebar-divider">
+      <div class="sidebar-section-title">Friends Online</div>
+
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c);">
+          AL
+          <span class="online-dot"></span>
+        </div>
+        <span class="friend-name">Ahmad Leghari</span>
+      </div>
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">
+          MM
+          <span class="online-dot"></span>
+        </div>
+        <span class="friend-name">Muhammad Mezab</span>
+      </div>
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">
+          AK
+          <span class="online-dot"></span>
+        </div>
+        <span class="friend-name">Ali Khan</span>
+      </div>
+    </aside>
+
+    <!-- FEED -->
+    <main class="feed">
+
+      <!-- Stories -->
+      <div class="stories-row">
+        <div class="story-card story-add">
+          <div
+            style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;color:var(--text-muted);">
+            SA</div>
+          <div class="story-add-icon" style="bottom:38px;"><i class="fa-solid fa-plus"></i></div>
+          <div class="story-label" style="bottom:14px;color:var(--text);font-size:0.72rem;">Create Story</div>
+        </div>
+        <div class="story-card" style="background:linear-gradient(160deg,#667eea,#764ba2);">
+          <div class="story-avatar"
+            style="background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff;font-size:0.75rem;font-weight:700;border-color:#fff;">
+            UL</div>
+          <div class="story-label">Ubaid Latif</div>
+        </div>
+        <div class="story-card" style="background:linear-gradient(160deg,#f093fb,#f5576c);">
+          <div class="story-avatar"
+            style="background:linear-gradient(135deg,#4facfe,#00f2fe);color:#fff;font-size:0.75rem;font-weight:700;border-color:#fff;">
+            NM</div>
+          <div class="story-label">Nazim Mehmood</div>
+        </div>
+        <div class="story-card" style="background:linear-gradient(160deg,#43e97b,#38f9d7);">
+          <div class="story-avatar"
+            style="background:linear-gradient(135deg,#fa709a,#fee140);color:#fff;font-size:0.75rem;font-weight:700;border-color:#fff;">
+            HA</div>
+          <div class="story-label">Hasnain Akbar</div>
+        </div>
+        <div class="story-card" style="background:linear-gradient(160deg,#fa709a,#fee140);">
+          <div class="story-avatar"
+            style="background:linear-gradient(135deg,#43e97b,#38f9d7);color:#fff;font-size:0.75rem;font-weight:700;border-color:#fff;">
+            NM</div>
+          <div class="story-label">Nabeel Malghani</div>
+        </div>
+      </div>
+
+      <!-- Post Box -->
+      <div class="post-box">
+        <div class="post-box-top">
+          <div class="avatar">SA</div>
+          <input class="post-input" type="text" placeholder="What's on your mind, John?">
+        </div>
+        <div class="post-box-actions">
+          <button class="post-action-btn video"><i class="fa-solid fa-video"></i> Live video</button>
+          <button class="post-action-btn photo"><i class="fa-solid fa-image"></i> Photo/video</button>
+          <button class="post-action-btn feeling"><i class="fa-solid fa-face-smile"></i> Feeling</button>
+        </div>
+      </div>
+
+      <!-- Post 1 -->
+      <div class="feed-post">
+        <div class="post-header">
+          <div class="post-author-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c);">BA</div>
+          <div class="post-author-info">
+            <div class="post-author-name">Bahadur Ali</div>
+            <div class="post-meta">
+              <span>2 hours ago</span> · <i class="fa-solid fa-earth-americas" style="font-size:0.7rem;"></i>
+            </div>
+          </div>
+          <button class="post-more"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+        <div class="post-content">
+          Just had the most amazing coffee at this new café downtown! ☕ The vibes were immaculate — highly recommend if
+          you're in the area!
+        </div>
+        <div class="post-image-placeholder" style="background:linear-gradient(135deg,#f5f0e8,#e8d5b7);">☕</div>
+        <div class="post-stats">
+          <div class="reactions">
+            <span class="reaction-icon">👍</span>
+            <span class="reaction-icon">❤️</span>
+            <span class="reaction-icon">😄</span>
+            <span>148</span>
+          </div>
+          <div>32 comments · 12 shares</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-act-btn liked"><i class="fa-solid fa-thumbs-up"></i> Like</button>
+          <button class="post-act-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+          <button class="post-act-btn"><i class="fa-solid fa-share"></i> Share</button>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="feed-post">
+        <div class="post-header">
+          <div class="post-author-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">NM</div>
+          <div class="post-author-info">
+            <div class="post-author-name">Nabeel Malghani</div>
+            <div class="post-meta">
+              <span>Yesterday at 6:45 PM</span> · <i class="fa-solid fa-earth-americas" style="font-size:0.7rem;"></i>
+            </div>
+          </div>
+          <button class="post-more"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+        <div class="post-content">
+          🌄 Hiked 12 miles today and caught this incredible sunrise at the peak. Nature never disappoints!
+        </div>
+        <div class="post-image-placeholder" style="background:linear-gradient(135deg,#ffecd2,#fcb69f);">🌄</div>
+        <div class="post-stats">
+          <div class="reactions">
+            <span class="reaction-icon">❤️</span>
+            <span class="reaction-icon">😍</span>
+            <span>312</span>
+          </div>
+          <div>47 comments · 28 shares</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-act-btn"><i class="fa-solid fa-thumbs-up"></i> Like</button>
+          <button class="post-act-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+          <button class="post-act-btn"><i class="fa-solid fa-share"></i> Share</button>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="feed-post">
+        <div class="post-header">
+          <div class="post-author-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">AK</div>
+          <div class="post-author-info">
+            <div class="post-author-name">Akram Khan</div>
+            <div class="post-meta">
+              <span>Monday at 3:12 PM</span> · <i class="fa-solid fa-user-group" style="font-size:0.7rem;"></i>
+            </div>
+          </div>
+          <button class="post-more"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+        <div class="post-content">
+          Excited to share that I just accepted a new role as Senior UX Designer! 🎉 Grateful for all the support from
+          friends and mentors along the way. Here's to new adventures!
+        </div>
+        <div class="post-stats">
+          <div class="reactions">
+            <span class="reaction-icon">🎉</span>
+            <span class="reaction-icon">👍</span>
+            <span class="reaction-icon">❤️</span>
+            <span>527</span>
+          </div>
+          <div>83 comments · 5 shares</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-act-btn liked"><i class="fa-solid fa-thumbs-up"></i> Like</button>
+          <button class="post-act-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+          <button class="post-act-btn"><i class="fa-solid fa-share"></i> Share</button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+      <div class="rs-title">Sponsored</div>
+
+      <div class="sponsored-card">
+        <div class="sponsored-img-placeholder" style="background:linear-gradient(135deg,#667eea,#764ba2);">🛍️</div>
+        <div class="sponsored-info">
+          <div class="sponsored-name">StyleHub Collection</div>
+          <div class="sponsored-label">stylehub.com · Sponsored</div>
+        </div>
+      </div>
+
+      <div class="sponsored-card">
+        <div class="sponsored-img-placeholder" style="background:linear-gradient(135deg,#f093fb,#f5576c);">🎮</div>
+        <div class="sponsored-info">
+          <div class="sponsored-name">GameZone Pro</div>
+          <div class="sponsored-label">gamezone.io · Sponsored</div>
+        </div>
+      </div>
+
+      <hr class="sidebar-divider" style="margin:16px 0;">
+
+      <div class="rs-title">Contacts</div>
+      <div class="contact-item">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c);">SR<span
+            class="online-dot"></span></div>
+        <span style="font-weight:600;font-size:0.9rem;">Adeel Khan</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">TM<span
+            class="online-dot"></span></div>
+        <span style="font-weight:600;font-size:0.9rem;">Ali Khan</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">AL<span
+            class="online-dot"></span></div>
+        <span style="font-weight:600;font-size:0.9rem;">Raheel Baloch</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#fa709a,#fee140);">MK</div>
+        <span style="font-weight:600;font-size:0.9rem;">Siddique Baloch</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);">JN</div>
+        <span style="font-weight:600;font-size:0.9rem;">Falak Shair</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-avatar" style="background:linear-gradient(135deg,#fda085,#f6d365);">RP</div>
+        <span style="font-weight:600;font-size:0.9rem;">Mubashir Wadani</span>
+      </div>
+
+      <hr class="sidebar-divider" style="margin:16px 0;">
+      <div style="font-size:0.75rem;color:var(--text-muted);line-height:2.0;">
+        <a href="#" style="color:var(--text-muted);text-decoration:none;margin-right:6px;">Privacy</a>
+        <a href="#" style="color:var(--text-muted);text-decoration:none;margin-right:6px;">Terms</a>
+        <a href="#" style="color:var(--text-muted);text-decoration:none;margin-right:6px;">Advertising</a>
+        <a href="#" style="color:var(--text-muted);text-decoration:none;margin-right:6px;">Cookies</a><br>
+        Facebook © 2024
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
